@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark" data-density="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Werkstatt – Beispiel-App (Touch)</title>
+<link rel="stylesheet" href="../css/werkstatt.css">
+<style>
+  /* Nur fürs Beispiel: feste Personen- und Kalenderfarben, Abschnitte */
+  [data-person="a"] { --avatar-color: var(--chart-3); }
+  [data-person="b"] { --avatar-color: var(--chart-4); }
+  h2.sec { margin: var(--space-6) 0 var(--space-2); display: flex; align-items: center; gap: var(--space-2); }
+  h2.sec:first-child { margin-top: 0; }
+  .ws-badge .ws-icon { width: 14px; height: 14px; }
+</style>
+</head>
+<body>
+<div class="ws-app">
+  <nav class="ws-nav" aria-label="Hauptnavigation">
+    <div class="ws-nav__brand"><svg class="ws-icon"><use href="#i-home"/></svg>Beispiel-App</div>
+    <a class="ws-nav__item" href="#" aria-current="page"><svg class="ws-icon"><use href="#i-sun"/></svg><span>Heute</span></a>
+    <a class="ws-nav__item" href="#"><svg class="ws-icon"><use href="#i-calendar"/></svg><span>Kalender</span></a>
+    <a class="ws-nav__item" href="#"><svg class="ws-icon"><use href="#i-list"/></svg><span>Aufgaben</span></a>
+    <a class="ws-nav__item" href="#"><svg class="ws-icon"><use href="#i-dots"/></svg><span>Mehr</span></a>
+  </nav>
+
+  <header class="ws-app__top">
+    <h1 class="ws-app__title">Heute</h1>
+    <button class="ws-btn ws-btn--ghost ws-btn--icon" type="button" id="theme" aria-label="Hell oder dunkel"><svg class="ws-icon"><use href="#i-moon"/></svg></button>
+    <button class="ws-avatar-btn" type="button" aria-label="Profil wechseln"><span class="ws-avatar" data-person="a">An</span></button>
+  </header>
+
+  <main class="ws-app__main">
+    <div class="ws-tabs" role="tablist" aria-label="Ansicht">
+      <button class="ws-tab" type="button" role="tab" aria-selected="true"><svg class="ws-icon"><use href="#i-list"/></svg>Aufgaben <span class="ws-badge ws-badge--accent">2</span></button>
+      <button class="ws-tab" type="button" role="tab" aria-selected="false"><svg class="ws-icon"><use href="#i-calendar"/></svg>Termine</button>
+    </div>
+
+    <div class="ws-row" style="margin-bottom: var(--space-4)">
+      <button class="ws-btn" type="button" aria-pressed="true" id="nurmeine"><span class="ws-avatar ws-avatar--sm" data-person="a">An</span>Nur meine</button>
+      <button class="ws-btn" type="button" id="dichte">Dichte: auto</button>
+      <button class="ws-btn ws-btn--primary" type="button" style="margin-left:auto"><svg class="ws-icon"><use href="#i-plus"/></svg>Hinzufügen</button>
+    </div>
+
+    <h2 class="ws-text-h3 sec">Liste mit Abhak-Feld</h2>
+    <div class="ws-list">
+      <div class="ws-list__group"><svg class="ws-icon"><use href="#i-home"/></svg>Bad<span class="ws-count">2</span></div>
+      <div class="ws-list-item" data-done="false">
+        <button class="ws-check" type="button" role="checkbox" aria-checked="false" aria-label="Bad putzen abhaken"><span class="ws-check__box"><svg class="ws-icon"><use href="#i-check"/></svg></span></button>
+        <button class="ws-list-item__body" type="button">
+          <span class="ws-list-item__title">Bad putzen</span>
+          <span class="ws-list-item__meta"><span class="ws-badge ws-badge--danger"><svg class="ws-icon"><use href="#i-alert"/></svg>Überfällig</span><span>seit 2 Tagen · alle 7 Tage</span></span>
+        </button>
+        <div class="ws-list-item__side"><span class="ws-avatar ws-avatar--sm" data-person="a" title="Anna">An</span></div>
+      </div>
+      <div class="ws-list-item" data-done="false">
+        <button class="ws-check" type="button" role="checkbox" aria-checked="false" aria-label="Spiegel putzen abhaken"><span class="ws-check__box"><svg class="ws-icon"><use href="#i-check"/></svg></span></button>
+        <button class="ws-list-item__body" type="button">
+          <span class="ws-list-item__title">Spiegel putzen</span>
+          <span class="ws-list-item__meta"><span class="ws-badge ws-badge--info"><svg class="ws-icon"><use href="#i-clock"/></svg>Heute fällig</span><span>alle 14 Tage</span></span>
+        </button>
+        <div class="ws-list-item__side"><span class="ws-avatar ws-avatar--sm" data-person="b" title="Ben">Be</span></div>
+      </div>
+      <div class="ws-list__group"><svg class="ws-icon"><use href="#i-plant"/></svg>Wohnzimmer<span class="ws-count">1</span></div>
+      <div class="ws-list-item" data-done="true">
+        <button class="ws-check ws-check--round" type="button" role="checkbox" aria-checked="true" aria-label="Monstera gegossen, rückgängig"><span class="ws-check__box"><svg class="ws-icon"><use href="#i-check"/></svg></span></button>
+        <button class="ws-list-item__body" type="button">
+          <span class="ws-list-item__title">Monstera</span>
+          <span class="ws-list-item__meta"><span class="ws-badge ws-badge--success"><svg class="ws-icon"><use href="#i-circle-check"/></svg>Erledigt</span><span>alle 7 Tage</span></span>
+        </button>
+        <div class="ws-list-item__side"></div>
+      </div>
+    </div>
+
+    <h2 class="ws-text-h3 sec">Agenda</h2>
+    <div class="ws-list">
+      <div class="ws-agenda-day">Heute, Mo 30.11.</div>
+      <div class="ws-agenda">
+        <div class="ws-agenda__time"><small class="ws-agenda__allday">ganztägig</small></div>
+        <div><div class="ws-agenda__title">Besuch von Oma</div><div class="ws-agenda__meta"><span class="ws-cal-dot" style="--cal-color: var(--chart-1)">Familie</span></div></div>
+      </div>
+      <div class="ws-agenda">
+        <div class="ws-agenda__time">16:30<small>17:15</small></div>
+        <div><div class="ws-agenda__title">Kinderturnen</div><div class="ws-agenda__meta"><span class="ws-cal-dot" style="--cal-color: var(--chart-1)">Familie</span></div></div>
+      </div>
+      <div class="ws-agenda-day">Morgen, Di 01.12.</div>
+      <div class="ws-agenda"><div></div><div class="ws-muted">Keine Termine</div></div>
+    </div>
+
+    <h2 class="ws-text-h3 sec">Listeneintrag ohne Abhak-Feld</h2>
+    <div class="ws-list">
+      <div class="ws-list-item ws-list-item--plain">
+        <span class="ws-avatar ws-avatar--neutral"><svg class="ws-icon"><use href="#i-gift"/></svg></span>
+        <div class="ws-list-item__body"><span class="ws-list-item__title">Max wird 40</span><span class="ws-list-item__meta">Do 03.12.</span></div>
+        <div class="ws-list-item__side"><span class="ws-badge ws-badge--highlight">bald</span><span class="ws-count">in 3 T.</span></div>
+      </div>
+    </div>
+
+    <h2 class="ws-text-h3 sec">Leerzustände</h2>
+    <div class="ws-list">
+      <div class="ws-empty ws-empty--inline ws-empty--success">
+        <svg class="ws-icon"><use href="#i-circle-check"/></svg>
+        <div><div class="ws-empty__title">Alles erledigt.</div><div class="ws-empty__text">Nächste Aufgabe: morgen</div></div>
+      </div>
+    </div>
+    <div class="ws-list" style="margin-top: var(--space-3)">
+      <div class="ws-empty">
+        <svg class="ws-icon"><use href="#i-list"/></svg>
+        <div class="ws-empty__title">Noch nichts angelegt.</div>
+        <div class="ws-empty__text">Leg die erste Aufgabe an.</div>
+        <button class="ws-btn ws-btn--primary" type="button"><svg class="ws-icon"><use href="#i-plus"/></svg>Aufgabe hinzufügen</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12H3l9-9 9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7-.7.7m0 11.4.7.7m-12.1-.7-.7.7"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M5 6v.01M5 12v.01M5 18v.01"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3h.39a7.5 7.5 0 0 0 7.92 12.45A9 9 0 1 1 12 3z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4m-1.64-9.41L2.26 17.13a1.91 1.91 0 0 0 1.63 2.87h16.22a1.91 1.91 0 0 0 1.63-2.87L13.64 3.59a1.91 1.91 0 0 0-3.28 0zM12 16h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
+  <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-plant" viewBox="0 0 24 24"><path d="M7 15h10v4a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zM12 9a6 6 0 0 0-6-6H3v2a6 6 0 0 0 6 6h3m0 0a6 6 0 0 1 6-6h3v1a6 6 0 0 1-6 6h-3m0 4V9"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13m7-9v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7m2.5-4a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
+</svg>
+<script>
+  const root = document.documentElement;
+  document.getElementById("theme").addEventListener("click", () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; });
+  const d = document.getElementById("dichte"), stufen = ["auto", "comfortable", "compact"];
+  d.addEventListener("click", () => {
+    const next = stufen[(stufen.indexOf(root.dataset.density || "compact") + 1) % stufen.length];
+    if (next === "compact") delete root.dataset.density; else root.dataset.density = next;
+    d.textContent = "Dichte: " + (next === "comfortable" ? "komfortabel" : next === "compact" ? "kompakt" : "auto");
+  });
+  document.getElementById("nurmeine").addEventListener("click", (e) => { const b = e.currentTarget; b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); });
+  document.querySelectorAll(".ws-check").forEach((c) => c.addEventListener("click", () => {
+    const on = c.getAttribute("aria-checked") !== "true";
+    c.setAttribute("aria-checked", on); c.closest(".ws-list-item").dataset.done = on;
+  }));
+  document.querySelectorAll(".ws-tab").forEach((t) => t.addEventListener("click", () => {
+    document.querySelectorAll(".ws-tab").forEach((x) => x.setAttribute("aria-selected", x === t));
+  }));
+</script>
+</body>
+</html>

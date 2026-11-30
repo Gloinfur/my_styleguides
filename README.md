@@ -6,7 +6,7 @@ Sammlung meiner Design Systems für Websites, Tools und Apps. Jeder Styleguide l
 
 | Ordner | Für | Stil | Stand |
 | --- | --- | --- | --- |
-| [`werkstatt/`](werkstatt/README.md) | Tools, Dashboards, interne Apps | Dark-first, Lila und Bernstein, IBM Plex | v1.0.0 |
+| [`werkstatt/`](werkstatt/README.md) | Tools, Dashboards, interne Apps | Dark-first, Lila und Bernstein, IBM Plex | v1.1.0 |
 
 ## Aufbau eines Styleguides
 
@@ -37,7 +37,7 @@ Jeder Ordner folgt derselben Struktur, damit Projekte und Skripte sie gleich beh
 
 ```bash
 git submodule add git@github.com:Gloinfur/my_styleguides.git vendor/styleguides
-git -C vendor/styleguides checkout werkstatt-v1.0.0
+git -C vendor/styleguides checkout werkstatt-v1.1.0
 ```
 
 ```html

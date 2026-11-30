@@ -15,7 +15,8 @@ Das Design System für Tools, Dashboards und interne Apps. Dunkel zuerst, Lila z
 | `css/components.css` | Komponenten-Klassen mit Präfix `ws-` |
 | `css/werkstatt.css` | Einstieg: Schriften, Tokens, Komponenten und Basis-Styles |
 | `scripts/build_tokens.py` | Baut `css/tokens.css` neu (nur Python 3, keine Abhängigkeiten) |
-| `examples/dashboard.html` | Beispielseite mit allen Komponenten und Theme-Umschalter |
+| `examples/dashboard.html` | Beispiel-Dashboard mit den Komponenten aus v1.0 und Theme-Umschalter |
+| `examples/app.html` | Beispiel-App fürs Handy mit den Bausteinen aus v1.1 (Navigation, Liste, Abhak-Feld, Agenda, Tabs, Leerzustand), Theme- und Dichte-Umschalter |
 | `docs/components/` | Richtlinien je Komponente |
 
 ## Einbinden
@@ -24,7 +25,7 @@ Das Repo `my_styleguides` als Submodul ins Projekt holen und auf einen Werkstatt
 
 ```bash
 git submodule add git@github.com:Gloinfur/my_styleguides.git vendor/styleguides
-git -C vendor/styleguides checkout werkstatt-v1.0.0
+git -C vendor/styleguides checkout werkstatt-v1.1.0
 ```
 
 ```html
@@ -35,6 +36,8 @@ git -C vendor/styleguides checkout werkstatt-v1.0.0
 ```
 
 Theme wechseln: `document.documentElement.dataset.theme = "light"`.
+
+Für Apps mit Touch-Bedienung zusätzlich `data-density="auto"` auf `<html>` setzen (siehe Abschnitt „Dichte“).
 
 ## Tokens ändern
 
@@ -49,7 +52,7 @@ Die Live-Referenz in Claude und dieser Ordner sollen gleich bleiben. Änderungen
 
 ## Prinzipien
 
-1. **Dichte vor Deko.** Dashboards werden gelesen, nicht bestaunt. Lieber eine Zeile mehr Daten als ein großzügiger Rand. Abstände kommen aus dem 4px-Raster (`space-*`).
+1. **Dichte vor Deko.** Dashboards werden gelesen, nicht bestaunt. Lieber eine Zeile mehr Daten als ein großzügiger Rand. Abstände kommen aus dem 4px-Raster (`space-*`). Auf Touch-Geräten geht die Trefferfläche vor: Bedienelemente haben dort mindestens 44px (Dichte „komfortabel“).
 2. **Status ist eindeutig.** Ein Zustand wird immer dreifach kodiert: Farbe, Icon und Text. „Warnung“ ist nie nur gelb.
 3. **Zwei Farben, zwei Aufgaben.** `accent` (Lila) gehört der Interaktion: Primär-Aktion, Fokus, Auswahl, aktive Navigation, Fortschritt. `highlight` (Bernstein) lenkt Aufmerksamkeit ohne Statusbedeutung: „Neu“, angepinnt, Schwellenwerte, Vergleichsreihe. Keine der beiden ist Statusfarbe oder Flächenfüller. Bernstein ist selten: höchstens eine Stelle pro Karte.
 4. **Zahlen in Mono.** Kennzahlen, IDs, Hashes, Hostnamen und Befehle stehen in `mono`. Zahlen springen dann nicht, und Technisches sieht technisch aus.
@@ -110,6 +113,16 @@ Das 4px-Raster gilt überall: `space-1` (4) · `space-2` (8) · `space-3` (12) �
 
 **Dashboard-Grid:** 12 Spalten, Lücke `space-6`. Metrik-Kacheln nehmen je 3 Spalten ein, Diagramme 6 oder 12, Tabellen 12.
 
+## Dichte
+
+Standard ist **kompakt** (Bedienelemente 32px) für Maus und Dashboards. Für Touch gibt es **komfortabel** (44px), opt-in über `<html data-density="…">`:
+
+- `auto`: komfortabel nur bei grobem Zeiger (`pointer: coarse`, also Handy und Tablet). Empfohlen für Apps.
+- `comfortable`: immer komfortabel, z. B. für ein Wandtablet.
+- kein Attribut: kompakt wie in v1.0.
+
+Details in `docs/components/Density.md`.
+
 ## Ecken
 
 Kleine, ehrliche Radien: `radius-sm` (4px) für Bedienelemente, `radius-md` (6px) für Karten, `radius-lg` (10px) für Dialoge und Popover. `radius-full` nur für Status-Punkte und Avatare. Es gibt keine Pill-Buttons.
@@ -138,7 +151,11 @@ Kleine, ehrliche Radien: `radius-sm` (4px) für Bedienelemente, `radius-md` (6px
 
 ## Komponenten
 
-Die Grundausstattung für Dashboards: **Button**, **Badge**, **MetricTile**, **Input**, **Table**, **Alert** und **CodeBlock**. Jede Komponente hat Richtlinien und eine Live-Vorschau. Die Klassen liegen in `css/components.css` mit dem Präfix `ws-`. Sie funktionieren als reines CSS ohne Framework:
+Die Grundausstattung für Dashboards: **Button**, **Badge**, **MetricTile**, **Input**, **Table**, **Alert** und **CodeBlock**.
+
+Seit v1.1 kommen Bausteine für Apps mit Touch-Bedienung dazu: **Avatar**, **App-Rahmen und Navigation** (unten auf dem Handy, Seitenleiste ab 900px), **Liste und Listeneintrag**, **Abhak-Feld**, **Agenda-Eintrag**, **Tabs**, **Leerzustand**, der **Umschalt-Button** (`aria-pressed`) und die **Dichte „komfortabel“**.
+
+Jede Komponente hat Richtlinien in `docs/components/`. Die Klassen liegen in `css/components.css` mit dem Präfix `ws-`. Sie funktionieren als reines CSS ohne Framework:
 
 ```html
 <link rel="stylesheet" href="css/werkstatt.css">

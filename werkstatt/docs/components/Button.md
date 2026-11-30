@@ -13,6 +13,10 @@ Löst eine Aktion aus. Es gibt vier Varianten und zwei Größen.
 
 Zusätze: `ws-btn--sm` (26px, in Tabellen und dichten Toolbars), `ws-btn--icon` (quadratisch, nur Icon, **braucht `aria-label`**).
 
+**Umschalter** (neu in v1.1.0): Ein `ws-btn` mit `aria-pressed="true"` zeigt einen eingeschalteten Filter („Nur meine“) in `accent-bg` mit Lila-Rand. Ausgeschaltet `aria-pressed="false"`. Ein Umschalter ist nie `--primary`.
+
+In der Dichte „komfortabel“ (siehe `Density.md`) wachsen alle Buttons auf 44px.
+
 ## Regeln
 
 - Beschriftung beginnt mit einem Verb und hat 1–3 Wörter, in Satzschreibung.
