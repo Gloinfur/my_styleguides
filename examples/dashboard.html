@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werkstatt – Beispiel-Dashboard</title>
+<link rel="stylesheet" href="../css/werkstatt.css">
+<style>
+  .app { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
+  .side { background: var(--surface-1); border-right: 1px solid var(--border); padding: var(--space-4) var(--space-3); display: flex; flex-direction: column; gap: var(--space-1); }
+  .brand { font-weight: 600; font-size: 15px; padding: var(--space-2) var(--space-3) var(--space-4); display: flex; align-items: center; gap: var(--space-2); }
+  .brand i { width: 14px; height: 14px; border-radius: var(--radius-sm); background: var(--accent); display: inline-block; }
+  .nav { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-3); height: 32px; border-radius: var(--radius-sm); color: var(--ink-muted); text-decoration: none; }
+  .nav:hover { background: var(--surface-2); color: var(--ink); }
+  .nav[aria-current="page"] { background: var(--accent-bg); color: var(--accent-text); font-weight: 500; }
+  .main { padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+  .head h1 { margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6); }
+  .c3 { grid-column: span 3; } .c6 { grid-column: span 6; } .c12 { grid-column: span 12; }
+  .card-title { display: flex; justify-content: space-between; align-items: center; margin: 0 0 var(--space-3); }
+  .card-title h2 { margin: 0; }
+  .legend { display: flex; gap: var(--space-4); font-size: 12px; color: var(--ink-muted); }
+  .legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: var(--c); }
+  .chart { width: 100%; height: 180px; display: block; }
+  @media (max-width: 1100px) { .c3 { grid-column: span 6; } .c6 { grid-column: span 12; } }
+  @media (max-width: 720px) { .app { grid-template-columns: 1fr; } .side { display: none; } .main { padding: var(--space-4); } .c3 { grid-column: span 12; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" aria-label="Hauptnavigation">
+    <div class="brand"><i aria-hidden="true"></i>Werkstatt</div>
+    <a class="nav" href="#" aria-current="page">Übersicht</a>
+    <a class="nav" href="#">Knoten</a>
+    <a class="nav" href="#">Deployments</a>
+    <a class="nav" href="#">Alerts</a>
+    <a class="nav" href="#">Einstellungen</a>
+  </nav>
+
+  <main class="main">
+    <div class="head">
+      <div>
+        <h1 class="ws-text-h1">Cluster prod-eu</h1>
+        <div class="ws-subtle">vor 4 Min. aktualisiert</div>
+      </div>
+      <div class="ws-row">
+        <button class="ws-btn" type="button" id="theme">Helles Theme</button>
+        <button class="ws-btn ws-btn--primary" type="button">Deploy starten</button>
+      </div>
+    </div>
+
+    <div class="ws-alert ws-alert--warning" role="status">
+      <svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>
+      <div><div class="ws-alert__title">prod-03 ist degradiert</div><div class="ws-alert__body">Die Readiness-Probe antwortet langsam (2,4 s). <a class="ws-link" href="#">Logs anzeigen</a></div></div>
+    </div>
+
+    <section class="grid" aria-label="Kennzahlen">
+      <div class="c3 ws-card ws-metric">
+        <div class="ws-metric__label">CPU-Last <span class="ws-badge ws-badge--success" style="height:18px"><span class="ws-dot"></span>OK</span></div>
+        <div class="ws-metric__value">42,7<span class="ws-metric__unit">%</span></div>
+        <div class="ws-bar"><span style="width:42.7%"></span><i class="ws-bar__limit" style="left:80%" title="Grenzwert 80 %"></i></div>
+      </div>
+      <div class="c3 ws-card ws-metric">
+        <div class="ws-metric__label">Requests / s</div>
+        <div class="ws-metric__value">1.284</div>
+        <div class="ws-metric__delta ws-delta--up">+12 % <span class="ws-subtle">ggü. gestern</span></div>
+      </div>
+      <div class="c3 ws-card ws-metric">
+        <div class="ws-metric__label">p95-Latenz</div>
+        <div class="ws-metric__value">318<span class="ws-metric__unit">ms</span></div>
+        <div class="ws-metric__delta ws-delta--down">+41 ms <span class="ws-subtle">über SLO</span></div>
+      </div>
+      <div class="c3 ws-card ws-metric">
+        <div class="ws-metric__label">Deployments heute <span class="ws-badge ws-badge--highlight" style="height:18px">Neu</span></div>
+        <div class="ws-metric__value">7</div>
+        <div class="ws-metric__delta ws-subtle">letztes um 21:25</div>
+      </div>
+
+      <div class="c12 ws-card">
+        <div class="card-title">
+          <h2 class="ws-text-h3">Requests pro Stunde</h2>
+          <div class="legend"><span style="--c: var(--chart-1)">Heute</span><span style="--c: var(--chart-2)">Vorwoche</span></div>
+        </div>
+        <svg class="chart" viewBox="0 0 720 180" preserveAspectRatio="none" role="img" aria-label="Linien-Diagramm: Requests heute im Vergleich zur Vorwoche">
+          <g stroke="var(--chart-grid)" stroke-width="1"><line x1="0" y1="45" x2="720" y2="45"/><line x1="0" y1="90" x2="720" y2="90"/><line x1="0" y1="135" x2="720" y2="135"/><line x1="0" y1="179" x2="720" y2="179"/></g>
+          <polyline fill="none" stroke="var(--chart-2)" stroke-width="2" stroke-dasharray="5 4" points="0,140 60,132 120,120 180,110 240,96 300,90 360,84 420,88 480,95 540,100 600,108 660,118 720,124"/>
+          <polyline fill="none" stroke="var(--chart-1)" stroke-width="2.5" points="0,136 60,126 120,108 180,92 240,74 300,62 360,52 420,58 480,66 540,70 600,82 660,94 720,100"/>
+        </svg>
+      </div>
+
+      <div class="c12 ws-table-wrap">
+        <table class="ws-table">
+          <thead><tr><th>Knoten</th><th>Status</th><th style="text-align:right">CPU</th><th style="text-align:right">RAM</th><th style="text-align:right">Version</th><th><span class="sr-only">Aktionen</span></th></tr></thead>
+          <tbody>
+            <tr><td class="ws-mono" style="font-size:12px">prod-01</td><td><span class="ws-badge ws-badge--success"><span class="ws-dot"></span>Gesund</span></td><td class="ws-num">23 %</td><td class="ws-num">4,1 GB</td><td class="ws-num">2.14.0</td><td style="text-align:right"><button class="ws-btn ws-btn--sm ws-btn--ghost" type="button">Logs</button></td></tr>
+            <tr><td class="ws-mono" style="font-size:12px">prod-02</td><td><span class="ws-badge ws-badge--success"><span class="ws-dot"></span>Gesund</span></td><td class="ws-num">41 %</td><td class="ws-num">6,8 GB</td><td class="ws-num">2.14.0</td><td style="text-align:right"><button class="ws-btn ws-btn--sm ws-btn--ghost" type="button">Logs</button></td></tr>
+            <tr aria-selected="true"><td class="ws-mono" style="font-size:12px">prod-03</td><td><span class="ws-badge ws-badge--warning"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>Degradiert</span></td><td class="ws-num">87 %</td><td class="ws-num">11,2 GB</td><td class="ws-num">2.13.2</td><td style="text-align:right"><button class="ws-btn ws-btn--sm ws-btn--ghost" type="button">Logs</button></td></tr>
+            <tr><td class="ws-mono" style="font-size:12px">prod-04</td><td><span class="ws-badge ws-badge--danger"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 10l4 4M14 10l-4 4"/></svg>Ausgefallen</span></td><td class="ws-num">–</td><td class="ws-num">–</td><td class="ws-num">2.13.2</td><td style="text-align:right"><button class="ws-btn ws-btn--sm ws-btn--ghost" type="button">Logs</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="c12 ws-code">
+        <div class="ws-code__head">deploy.log</div>
+<pre><span class="t">21:24:58</span> <span class="pr">$</span> kubectl rollout status deploy/api
+<span class="t">21:25:02</span> <span class="ok">OK  </span> prod-01  api:2.14.0  ready 3/3
+<span class="t">21:25:09</span> <span class="wr">WARN</span> prod-03  readiness probe slow (2.4s)
+<span class="t">21:25:15</span> <span class="er">ERR </span> prod-04  connection refused</pre>
+      </div>
+    </section>
+  </main>
+</div>
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+<script>
+  const btn = document.getElementById("theme");
+  btn.addEventListener("click", () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    btn.textContent = next === "dark" ? "Helles Theme" : "Dunkles Theme";
+  });
+</script>
+</body>
+</html>
